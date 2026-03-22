@@ -1,0 +1,22 @@
+---
+- name: Встановлення nginx та PHP
+  hosts: hosts
+  become: true
+
+  tasks:
+    - name: Встановити nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Встановити PHP
+      apt:
+        name: php
+        state: present
+
+    - name: Увімкнути nginx при старті ОС
+      systemd:
+        name: nginx
+        enabled: yes
+        state: started
